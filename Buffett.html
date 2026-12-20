@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warren Buffett timeline</title>
-<meta name="claude:search" content="A dated timeline of Warren Buffett's life from 1930 to 2026, covering his personal life, Berkshire Hathaway deals, investing milestones, his public stance on taxes, philanthropy and the settlement of his estate, ending with a log chart of Berkshire's share price, a chart of his net worth by age and a flow diagram and tables showing where his fortune goes. Readers filter entries by category and jump from a life-span strip to any year. Set in a strict Swiss-timetable style with large year numerals, black on white with a red accent. Also a biography chronology or Oracle of Omaha fact sheet.">
+<meta name="claude:search" content="A dated timeline of Warren Buffett's life from 1930 to 2026, covering his personal life, Berkshire Hathaway deals, investing milestones, his public stance on taxes, philanthropy and the settlement of his estate, ending with a selection of his best-known quotes, a log chart of Berkshire's share price, a chart of his net worth by age and a flow diagram and tables showing where his fortune goes. Readers filter entries by category and jump from a life-span strip to any year. Set in a strict Swiss-timetable style with large year numerals, black on white with a red accent. Also a biography chronology or Oracle of Omaha fact sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -457,6 +457,42 @@ document.getElementById('gchart').innerHTML=s;
 <p>One estimate puts the federal estate tax avoided by giving to charity at about $62.7 billion. Buffett half-jokingly called giving it all away "a terrific tax dodge"; his argument was that the estate tax exists to stop fortunes passing to heirs, and his isn't.</p>
 <p class="note">A summary of published reporting, not legal or tax advice. The foundations' focus areas come from general knowledge, not from the will.</p>
 </div></div>
+</section>
+
+<style>
+#quotes{border-top:10px solid var(--ink);padding:30px 0 30px}
+#quotes>h2{font-size:clamp(28px,4.5vw,44px);margin:0 0 18px;font-stretch:112%;font-weight:800;line-height:1.05}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px}
+.qgroup h3{font-size:14px;color:var(--grey);font-weight:600;margin:18px 0 4px;padding-top:12px;border-top:2px solid var(--ink)}
+.qgroup blockquote{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.qgroup blockquote p{margin:0;font-size:clamp(18px,2.1vw,21px);line-height:1.3;font-weight:600;font-stretch:105%}
+.qgroup blockquote p::before{content:"\201C";color:var(--red)}.qgroup blockquote p::after{content:"\201D";color:var(--red)}
+.qgroup cite{display:block;font-style:normal;font-size:13px;color:var(--grey);margin-top:6px}
+#quotes .note{font-size:14px;color:var(--grey);border-left:2px solid var(--red);padding-left:10px;margin-top:18px;max-width:70ch}
+</style>
+<section id="quotes" aria-labelledby="quotes-h">
+<h2 id="quotes-h">In his own words</h2>
+<div class="qgrid">
+<div class="qgroup"><h3>Investing</h3>
+<blockquote><p>Price is what you pay; value is what you get.</p><cite>2008 shareholder letter</cite></blockquote>
+<blockquote><p>Our favorite holding period is forever.</p><cite>1988 shareholder letter</cite></blockquote>
+<blockquote><p>Time is the friend of the wonderful business, the enemy of the mediocre.</p><cite>1989 shareholder letter</cite></blockquote>
+<blockquote><p>Rule No. 1: Never lose money. Rule No. 2: Never forget rule No. 1.</p><cite>Widely quoted; Forbes, 1980s</cite></blockquote>
+</div>
+<div class="qgroup"><h3>Markets and risk</h3>
+<blockquote><p>Be fearful when others are greedy and greedy when others are fearful.</p><cite>1986 letter; repeated in "Buy American. I Am." (2008)</cite></blockquote>
+<blockquote><p>Only when the tide goes out do you discover who's been swimming naked.</p><cite>2001 shareholder letter</cite></blockquote>
+<blockquote><p>Risk comes from not knowing what you're doing.</p><cite>Widely quoted</cite></blockquote>
+<blockquote><p>Derivatives are financial weapons of mass destruction.</p><cite>2002 shareholder letter</cite></blockquote>
+</div>
+<div class="qgroup"><h3>Character, money and country</h3>
+<blockquote><p>Lose a shred of reputation for the firm, and I will be ruthless.</p><cite>To Congress, as Salomon's chairman, 1991</cite></blockquote>
+<blockquote><p>Enough to do anything, but not enough to do nothing.</p><cite>On what to leave children, Fortune, 1986</cite></blockquote>
+<blockquote><p>My friends and I have been coddled long enough by a billionaire-friendly Congress.</p><cite>"Stop Coddling the Super-Rich," New York Times, 2011</cite></blockquote>
+<blockquote><p>Never bet against America.</p><cite>A refrain of his letters and meetings</cite></blockquote>
+</div>
+</div>
+<p class="note">Short excerpts. Some of his most-repeated lines circulate in slightly different wordings; the sources given are where each is usually traced.</p>
 </section>
 </main>
 
