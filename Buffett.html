@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warren Buffett timeline</title>
-<meta name="claude:search" content="A dated timeline of Warren Buffett's life from 1930 to 2026, covering his personal life, Berkshire Hathaway deals, investing milestones, his public stance on taxes, philanthropy and the settlement of his estate, ending with a chart of his net worth by age and a flow diagram and tables showing where his fortune goes. Readers filter entries by category and jump from a life-span strip to any year. Set in a strict Swiss-timetable style with large year numerals, black on white with a red accent. Also a biography chronology or Oracle of Omaha fact sheet.">
+<meta name="claude:search" content="A dated timeline of Warren Buffett's life from 1930 to 2026, covering his personal life, Berkshire Hathaway deals, investing milestones, his public stance on taxes, philanthropy and the settlement of his estate, ending with a log chart of Berkshire's share price, a chart of his net worth by age and a flow diagram and tables showing where his fortune goes. Readers filter entries by category and jump from a life-span strip to any year. Set in a strict Swiss-timetable style with large year numerals, black on white with a red accent. Also a biography chronology or Oracle of Omaha fact sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -245,6 +245,50 @@ ol.tl{list-style:none;margin:0;padding:8px 0 40px}
 </ol>
 
 <style>
+#price{border-top:10px solid var(--ink);padding:30px 0 10px}
+#price>h2{font-size:clamp(28px,4.5vw,44px);margin:0 0 10px;font-stretch:112%;font-weight:800;line-height:1.05}
+#price .lede4{color:var(--grey);font-size:17px;max-width:70ch;margin:0}
+#price .lede4 b{color:var(--ink);font-weight:600}
+#pchart .ax{font-size:13px;fill:var(--grey)}
+#pchart .an{font-size:13px;fill:currentColor;font-weight:600}
+#pchart .dd{font-size:13px;fill:var(--red);font-weight:700}
+#pchart .halo{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+</style>
+<section id="price" aria-labelledby="price-h">
+<h2 id="price-h">Berkshire's share price, 1964–2026</h2>
+<p class="lede4"><b>A share worth about $12 at the end of 1964 traded near $860,000 when he died, roughly 69,000 times as much.</b> On a log scale, where each step up is a tenfold rise, the climb is steep and steady until about 2000, then flattens as Berkshire grew too large to keep its early pace. Four times along the way the shares lost more than a third of their value.</p>
+<ul class="gstats">
+<li><strong class="r">~69,000×</strong><span>Price gain, end 1964 to Dec 2026</span></li>
+<li><strong>19.7%</strong><span>Annual gain, 1965–2025 (S&amp;P 500: 10.5%)</span></li>
+<li><strong>4</strong><span>Falls of 37–59%</span></li>
+</ul>
+<figure class="mf-fig">
+<div class="scroll">
+<svg id="pchart" viewBox="0 0 1000 455" role="img" aria-label="Log-scale line chart of Berkshire Hathaway's Class A share price from about $12 in 1964 to about $860,000 in December 2026, with shaded bands for the four major drawdowns and the 2009–19 lost decade, and markers for key events."></svg>
+</div>
+<figcaption>Class A price, log scale. Year-end prices are computed from Berkshire's reported yearly change in per-share market value, anchored to the $754,800 close on 31 December 2025; the last point is the price around his death in December 2026 (about $850,000–873,000). Year-end prices hide falls within a year, so the red bands mark the four peak-to-trough drops Buffett listed in his 2017 letter; the 1987 drop lasted only weeks. Grey band: the 2009–19 "lost decade" of underperformance.</figcaption>
+</figure>
+</section>
+<script>
+{
+const P=[12.4,18.53,17.9,20.28,36.06,43.06,41.08,74.15,80.15,78.15,40.09,41.09,94.23,138,158,321,426,561,777,1313,1278,2475,2826,2956,4709,8693,6685,9065,11766,16343,20428,32154,34148,46065,70111,56159,71098,75719,72842,84351,87978,88681,110054,141639,96598,99206,120436,114776,134058,177895,225926,197685,243944,297368,305694,339320,347464,450313,468326,542321,680613,754800];
+const D=P.map((p,i)=>[1965+i,p]);D.push([2026.92,860000]);
+const X=y=>60+(y-1964)*920/63,Y=p=>410-(Math.log10(p)-1)*370/5;
+const at=y=>{for(let i=1;i<D.length;i++)if(D[i][0]>=y){const[a,pa]=D[i-1],[b,pb]=D[i],t=(y-a)/(b-a);return 10**(Math.log10(pa)+t*(Math.log10(pb)-Math.log10(pa)))}return D[D.length-1][1]};
+let s=`<rect x="${X(2009.2)}" y="14" width="${X(2020)-X(2009.2)}" height="396" fill="currentColor" opacity=".05"/><text class="ax" x="${(X(2009.2)+X(2020))/2}" y="30" text-anchor="middle">Lost decade</text>`;
+const B=[[1973.2,1975.05,'−59%'],[1987.7,1987.85,'−37%'],[1998.45,2000.2,'−49%'],[2008.72,2009.18,'−51%']];
+s+=B.map(([a,b,t])=>{const w=Math.max(5,X(b)-X(a));return `<rect x="${X(a)}" y="14" width="${w}" height="396" fill="var(--red)" opacity=".13"/><text class="dd" x="${X(a)+w/2}" y="${t==='−51%'?48:30}" text-anchor="middle">${t}</text>`}).join('');
+const G=[[10,'$10'],[100,'$100'],[1e3,'$1,000'],[1e4,'$10,000'],[1e5,'$100,000'],[1e6,'$1,000,000']];
+s+=G.map(([v,t])=>`<line x1="60" x2="${X(2027)}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===10?'currentColor':'var(--line)'}"/><text class="ax" x="54" y="${Y(v)+4}" text-anchor="end">${t}</text>`).join('');
+s+=[1965,1975,1985,1995,2005,2015,2026].map(y=>`<text class="ax" x="${X(y)}" y="432" text-anchor="middle">${y}</text>`).join('');
+s+=`<polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" points="${D.map(([y,p])=>X(y).toFixed(1)+','+Y(p).toFixed(1)).join(' ')}"/>`;
+const A=[[1965.4,'1965: takes control',96,300,'start'],[1976.3,'1976: rescues GEICO',250,395,'start'],[1972.1,"1972: buys See's Candies",186,230,'start'],[1988.3,'1988: starts buying Coca-Cola',425,290,'start'],[2008.2,"2008: world's richest person",698,72,'end'],[2010.1,'2010: buys BNSF railway',724,178,'end'],[1999.95,'Dec 1999: "What\'s Wrong, Warren?"',576,100,'end'],[2016.3,'2016: begins buying Apple',816,252,'end'],[2025.33,'May 2025: retirement announced',930,300,'end'],[2026.92,'Dec 2026: dies; ~$860,000 a share',975,340,'end']];
+s+=A.map(([y,t,lx,ly,an])=>{const px=X(y),py=Y(at(y));return `<line x1="${px}" y1="${py+(ly>py?5:-5)}" x2="${lx}" y2="${ly+(ly>py?-12:5)}" stroke="currentColor" stroke-width="1"/><circle cx="${px}" cy="${py}" r="5" fill="var(--red)"/><text class="an halo" x="${lx}" y="${ly}" text-anchor="${an}">${t}</text>`}).join('');
+document.getElementById('pchart').innerHTML=s;
+}
+</script>
+
+<style>
 #growth{border-top:10px solid var(--ink);padding:30px 0 10px}
 #growth>h2{font-size:clamp(28px,4.5vw,44px);margin:0 0 10px;font-stretch:112%;font-weight:800;line-height:1.05}
 #growth .lede3{color:var(--grey);font-size:17px;max-width:70ch;margin:0}
@@ -441,6 +485,7 @@ footer summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 <li><a href="https://www.pbs.org/newshour/nation/buffett-omits-gift-to-bill-gates-foundation-after-microsoft-cofounders-epstein-ties-disclosed">AP via PBS</a>, <a href="https://fortune.com/2026/07/14/buffett-gates-friendship-epstein-fallout/">Fortune</a>, and <a href="https://www.arabnews.com/node/2651011/">Arab News</a> on the Gates Foundation decision (Jul 2026).</li>
 <li><a href="https://stocktwits.com/news-articles/markets/equity/warren-buffett-dies-at-96-after-building-berkshire-into-a-1-2-trillion-giant-wall-street-retail-pays-tribute-to-oracle-of-omaha/cNP6ACtR9YB">Stocktwits</a> and <a href="https://money.com/warren-buffett-thanksgiving-gift-2026-kindness-compounds/">Money</a> on his death and the succession.</li>
 <li><a href="https://www.itv.com/news/2026-12-14/warren-buffetts-will-says-wife-to-get-100m-and-kids-to-get-20m-each">AP via ITV</a>, <a href="https://nairametrics.com/2026/12/15/warren-buffetts-will-leaves-100-million-to-wife-20-million-each-to-children/">Nairametrics</a>, and <a href="https://www.ibtimes.com.au/warren-buffett-will-berkshire-workers-charity-1880530">IBTimes</a> on the will.</li>
+<li>Share price: yearly changes in per-share market value from Berkshire's shareholder letters, anchored to the 31 Dec 2025 close of $754,800 (<a href="https://www.insurancejournal.com/news/national/2026/01/02/852943.htm">Reuters via Insurance Journal</a>); December 2026 prices from <a href="https://massive.com/quote/brk.a">Massive</a> and <a href="https://www.morningstar.com/stocks/xnys/brk.a/quote">Morningstar</a>.</li>
 <li>Net worth by age: chart by Carson Investment Research (Ryan Detrick), 1 Dec 2026, from Forbes and Bloomberg data, redrawn here.</li>
 <li>Drawdowns and underperformance: Berkshire's 2017 shareholder letter via <a href="https://businessinsider.in/warren-buffett-lays-out-the-gory-details-of-the-4-times-berkshires-stock-suffered-huge-drops-and-his-advice-for-surviving-a-market-downturn/amp_articleshow/63058891.cms">Business Insider</a>; <a href="https://www.morningstar.in/posts/59787/warren-buffett-lost-touch.aspx">Morningstar</a>; <a href="https://robberger.com/?p=182">Rob Berger</a>; <a href="https://finance.yahoo.com/news/berkshire-hathaway-pace-something-hasnt-173500352.html">Motley Fool via Yahoo</a>.</li>
 <li>"Buffett's Alpha": <a href="https://rpc.cfainstitute.org/en/research/financial-analysts-journal/2018/faj-v74-n4-3">Financial Analysts Journal (2018)</a>, <a href="https://papers.ssrn.com/abstract=3197185">SSRN</a>, <a href="https://nber.org/papers/w19681">NBER working paper</a>.</li>
